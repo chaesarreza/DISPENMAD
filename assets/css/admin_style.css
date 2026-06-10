@@ -1,0 +1,158 @@
+/* File: /assets/css/admin_style.css */
+
+/* --- Variabel Warna Khas Kemenag --- */
+:root {
+    --kemenag-green: #008037;
+    --kemenag-green-darker: #005a3a;
+    --light-gray: #f4f6f9;
+    --sidebar-bg: #212529;
+    --primary-blue: #0d6efd;
+    --primary-green: #198754;
+    --primary-cyan: #0dcaf0;
+}
+
+/* --- Halaman Login --- */
+.login-body {
+    background: linear-gradient(135deg, var(--kemenag-green) 0%, var(--kemenag-green-darker) 100%);
+}
+.login-card {
+    border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+}
+.login-card .card-header {
+    background-color: var(--kemenag-green-darker);
+    border-top-left-radius: 14px;
+    border-top-right-radius: 14px;
+}
+.login-card .btn-primary {
+    background-color: var(--kemenag-green);
+    border-color: var(--kemenag-green);
+    padding: 10px;
+    font-weight: bold;
+}
+.login-card .btn-primary:hover {
+    background-color: var(--kemenag-green-darker);
+    border-color: var(--kemenag-green-darker);
+}
+
+/* --- Layout Utama Admin Panel --- */
+body {
+    background-color: var(--light-gray);
+}
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    z-index: 100;
+    background-color: var(--sidebar-bg);
+    color: #fff;
+    transition: all 0.3s;
+}
+.main-content {
+    margin-left: 260px;
+    padding: 2rem;
+    transition: all 0.3s;
+    flex-grow: 1; /* PENTING: Membuat area ini mengisi sisa ruang horizontal */
+    width: 1%;    /* Trik untuk mencegah overflow pada beberapa kasus */
+}
+
+/* --- Sidebar Styling --- */
+.sidebar-header {
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.sidebar-header a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+.sidebar-nav {
+    padding: 1rem 0;
+}
+.sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.7);
+    padding: 12px 1.5rem;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+}
+.sidebar .nav-link:hover, .sidebar .nav-link.active {
+    background-color: var(--kemenag-green);
+    color: #fff;
+}
+.sidebar .nav-link i {
+    margin-right: 12px;
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+.sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 1rem;
+}
+.sidebar-footer .btn-danger {
+    background-color: #dc3545;
+    border: none;
+}
+
+/* --- Top Bar (di atas konten) --- */
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    background-color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
+    margin-bottom: 2rem;
+}
+
+/* --- Dashboard Cards --- */
+.stat-card {
+    border: none;
+    border-left: 5px solid;
+    transition: all 0.2s ease-in-out;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+}
+.border-primary { border-color: var(--primary-blue) !important; }
+.border-success { border-color: var(--primary-green) !important; }
+.border-info { border-color: var(--primary-cyan) !important; }
+
+/* --- Tombol Navigasi Cepat di Dashboard --- */
+.quick-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    height: 100%;
+}
+.quick-nav-btn i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* --- Responsif --- */
+@media (max-width: 992px) {
+    .sidebar {
+        left: -260px;
+    }
+    .main-content {
+        margin-left: 0;
+        width: 100%; /* Pastikan lebar penuh di mode mobile */
+    }
+    .sidebar.active {
+        left: 0;
+    }
+}
